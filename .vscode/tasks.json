@@ -15,14 +15,28 @@
             "options": {
                 "cwd": "${workspaceFolder}\\c"
             },
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": ["$gcc"],
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
             "detail": "Build C file from c/ into c-exe/"
+        },
+        {
+            "type": "shell",
+            "label": "Git: Auto Commit and Push",
+            "command": "git ls-files --modified --others --exclude-standard -- c/ python/ | Sort-Object -Unique | ForEach-Object { git add -A -- \"$_\"; git commit -m \"Update $_\" -- \"$_\" }; git add -f -- c-exe/; git add -A -- .vscode/ c/ python/ README.md; git diff --cached --quiet; if ($LASTEXITCODE -eq 1) { git commit -m 'Update executables and project files' }; git push",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": {
+                    "executable": "powershell.exe",
+                    "args": [
+                        "-NoProfile",
+                        "-Command"
+                    ]
+                }
+            },
+            "problemMatcher": []
         }
     ]
 }
