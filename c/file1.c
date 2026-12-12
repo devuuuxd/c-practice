@@ -9,3 +9,5 @@ int main()
         printf("%s", first_5);}
     fclose(fileptr);
 }
+
+//done read,write,open,close (commits check) :D!
