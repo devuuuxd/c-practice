@@ -1,8 +1,9 @@
 #include <stdio.h>
 int main(){
     FILE *fileptr;
-    fileptr = fopen("fil.txt","w");
-    char str[] = "hello bro how are you man\n wsg man ";
-    fprintf(fileptr, str);
+    fileptr = fopen("fil.txt","r");
+    char first_5[6];
+    fgets(first_5,6,fileptr);
+    printf("%s",first_5);
     fclose(fileptr);
 }
