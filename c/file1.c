@@ -2,6 +2,7 @@
 int main(){
     FILE *fileptr;
     fileptr = fopen("fil.txt","w");
-    fprintf(fileptr, "Heheheh first print");
+    char str[] = "hello bro how are you man";
+    fprintf(fileptr, str);
     fclose(fileptr);
 }
